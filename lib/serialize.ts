@@ -37,13 +37,17 @@ export const research = (r: any) => ({
   updatedAt: r.updatedAt,
 });
 
-export const certification = (c: any) => ({
+export const publicCertification = (c: any) => ({
   id: String(c._id),
   name: c.name,
   description: c.description,
   issuedDate: c.issuedDate ?? null,
-  image: c.image,
   imageUrl: fileUrl(c.image),
+});
+
+export const certification = (c: any) => ({
+  ...publicCertification(c),
+  image: c.image,
   createdAt: c.createdAt,
   updatedAt: c.updatedAt,
 });
