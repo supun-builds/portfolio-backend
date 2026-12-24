@@ -37,6 +37,17 @@ export const research = (r: any) => ({
   updatedAt: r.updatedAt,
 });
 
+export const certification = (c: any) => ({
+  id: String(c._id),
+  name: c.name,
+  description: c.description,
+  issuedDate: c.issuedDate ?? null,
+  image: c.image,
+  imageUrl: fileUrl(c.image),
+  createdAt: c.createdAt,
+  updatedAt: c.updatedAt,
+});
+
 export const profile = (p: any) => ({
   fullName: p?.fullName ?? "",
   headline: p?.headline ?? "Building Smart Solutions.",

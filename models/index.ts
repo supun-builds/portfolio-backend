@@ -112,10 +112,21 @@ const researchSchema = new Schema(
   { timestamps: true }
 );
 
+const certificationSchema = new Schema(
+  {
+    name: { type: String, required: true, trim: true, maxlength: 150 },
+    description: { type: String, required: true, maxlength: 1000 },
+    issuedDate: { type: String, default: null }, // "YYYY-MM-DD", a plain day so no time zone can shift it
+    image: { type: String, required: true }, // File id
+  },
+  { timestamps: true }
+);
+
 export const User = model("User", userSchema);
 export const Technology = model("Technology", technologySchema);
 export const Project = model("Project", projectSchema);
 export const Research = model("Research", researchSchema);
+export const Certification = model("Certification", certificationSchema);
 export const Profile = model("Profile", profileSchema);
 export const Message = model("Message", messageSchema);
 export const FileModel = model("FileDoc", fileSchema);

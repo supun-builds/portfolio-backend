@@ -46,6 +46,13 @@ export const ResearchSchema = z.object({
   status: z.enum(["PUBLISHED", "DRAFT"]).default("PUBLISHED"),
 });
 
+export const CertificationSchema = z.object({
+  name: z.string().trim().min(1, "Name is required").max(150),
+  description: z.string().trim().min(1, "Description is required").max(1000),
+  issuedDate: z.iso.date("Enter a valid date").nullable().default(null),
+  image: objectId,
+});
+
 export const ProfileSchema = z.object({
   fullName: z.string().trim().max(100),
   headline: z.string().trim().max(120),
