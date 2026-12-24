@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
     const [totalCount, items] = await Promise.all([
       Project.countDocuments(),
       Project.find()
-        .sort({ createdAt: -1 })
+        .sort({ order: 1, createdAt: -1 })
         .skip((pageNumber - 1) * pageSize)
         .limit(pageSize)
         .populate("technologies")

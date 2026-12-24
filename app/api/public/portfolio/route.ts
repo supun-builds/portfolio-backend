@@ -8,7 +8,7 @@ export async function GET() {
   await connectDB();
   const [profile, projects, technologies, researchList] = await Promise.all([
     Profile.findOne({ key: "main" }).lean(),
-    Project.find({ status: "PUBLISHED" }).sort({ featured: -1, createdAt: -1 }).populate("technologies").lean(),
+    Project.find({ status: "PUBLISHED" }).sort({ order: 1, createdAt: -1 }).populate("technologies").lean(),
     Technology.find().sort({ order: 1, createdAt: 1 }).lean(),
     Research.find({ status: "PUBLISHED" }).sort({ featured: -1, order: 1, createdAt: -1 }).lean(),
   ]);

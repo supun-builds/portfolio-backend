@@ -21,6 +21,10 @@ export const ProjectSchema = z.object({
   status: z.enum(["PUBLISHED", "DRAFT"]).default("PUBLISHED"),
 });
 
+export const ProjectOrderSchema = z.object({
+  ids: z.array(objectId).min(1).max(500).refine((ids) => new Set(ids).size === ids.length, "Each project can appear only once"),
+});
+
 export const TechnologySchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(60),
   logo: optionalFileId,

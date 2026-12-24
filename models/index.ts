@@ -36,6 +36,7 @@ const projectSchema = new Schema(
     images: { type: [String], default: [] }, // File ids, first = cover
     technologies: [{ type: Schema.Types.ObjectId, ref: "Technology" }],
     featured: { type: Boolean, default: false },
+    order: Number, // no default: a project without a place comes first, newest at the top
     status: { type: String, enum: ["PUBLISHED", "DRAFT"], default: "PUBLISHED" },
   },
   { timestamps: true }
